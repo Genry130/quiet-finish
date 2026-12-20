@@ -260,12 +260,16 @@ def main():
         if red_cards != 0:
             continue
 
-        activity_index = round((total_shots + shots_on_target + corners * 0.5) / max(elapsed, 1), 2)
+                activity_index = round((total_shots + shots_on_target + corners * 0.5) / max(elapsed, 1), 2)
 
-        if activity_index <= MAX_ACTIVITY_INDEX:
-            league_name = (ev.get("season") or {}).get("slug", "")
+        league_name = ((ev.get("season") or {}).get("slug", "")).lower()
+        if any(w in league_name for w in ("women", "vrouwen", "liga-f", "feminine", "femminile")):
+            continue
+
+        if total_shots >= 4 and activity_index <= MAX_ACTIVITY_INDEX:
             home_name = (home.get("team") or {}).get("displayName", "Home")
             away_name = (away.get("team") or {}).get("displayName", "Away")
+
 
             matches_db[event_id] = {
                 "status": "pending",
