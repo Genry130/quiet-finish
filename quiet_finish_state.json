@@ -21,7 +21,7 @@
       "match": "Venezia — Monza"
     },
     "401883080": {
-      "status": "open"
+      "status": "win"
     },
     "401896801": {
       "status": "loss"
@@ -219,8 +219,12 @@
     "401875507": {
       "minute": 57,
       "shots": 21
+    },
+    "401932155": {
+      "minute": 56,
+      "shots": 13
     }
   },
-  "wins": 3,
+  "wins": 4,
   "losses": 3
 }
