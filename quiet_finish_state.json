@@ -5,15 +5,15 @@
       "match": "Real Kashmir — Rajasthan United FC"
     },
     "401936727": {
-      "status": "pending",
+      "status": "win",
       "match": "Celta Vigo — Granada"
     },
     "401936916": {
-      "status": "pending",
+      "status": "win",
       "match": "Alavés — Atlético Madrid"
     },
     "401882128": {
-      "status": "pending",
+      "status": "win",
       "match": "FC Twente — AZ Alkmaar"
     }
   },
@@ -59,6 +59,6 @@
       "shots": 13
     }
   },
-  "wins": 0,
+  "wins": 3,
   "losses": 1
 }
