@@ -1,7 +1,7 @@
 {
   "matches": {
     "401930666": {
-      "status": "pending",
+      "status": "loss",
       "match": "Real Kashmir — Rajasthan United FC"
     },
     "401936727": {
@@ -32,5 +32,5 @@
     }
   },
   "wins": 0,
-  "losses": 0
+  "losses": 1
 }
