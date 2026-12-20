@@ -17,7 +17,7 @@
       "match": "FC Twente — AZ Alkmaar"
     },
     "401875118": {
-      "status": "pending",
+      "status": "loss",
       "match": "Venezia — Monza"
     }
   },
@@ -176,5 +176,5 @@
     }
   },
   "wins": 3,
-  "losses": 1
+  "losses": 2
 }
