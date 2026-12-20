@@ -42,7 +42,7 @@
       "status": "win"
     },
     "401885365": {
-      "status": "open"
+      "status": "win"
     },
     "401884693": {
       "status": "open"
@@ -338,6 +338,6 @@
       "shots": 13
     }
   },
-  "wins": 8,
+  "wins": 9,
   "losses": 4
 }
