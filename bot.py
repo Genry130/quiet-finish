@@ -260,7 +260,7 @@ def main():
         if red_cards != 0:
             continue
 
-                activity_index = round((total_shots + shots_on_target + corners * 0.5) / max(elapsed, 1), 2)
+        activity_index = round((total_shots + shots_on_target + corners * 0.5) / max(elapsed, 1), 2)
 
         league_name = ((ev.get("season") or {}).get("slug", "")).lower()
         if any(w in league_name for w in ("women", "vrouwen", "liga-f", "feminine", "femminile")):
