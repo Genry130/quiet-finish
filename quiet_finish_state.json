@@ -27,7 +27,7 @@
       "status": "loss"
     },
     "401932155": {
-      "status": "open"
+      "status": "win"
     },
     "401932151": {
       "status": "open"
@@ -286,6 +286,6 @@
       "shots": 13
     }
   },
-  "wins": 4,
+  "wins": 5,
   "losses": 3
 }
