@@ -7,6 +7,10 @@
     "401936727": {
       "status": "pending",
       "match": "Celta Vigo — Granada"
+    },
+    "401936916": {
+      "status": "pending",
+      "match": "Alavés — Atlético Madrid"
     }
   },
   "snapshots": {
@@ -33,6 +37,14 @@
     "401875506": {
       "minute": 48,
       "shots": 13
+    },
+    "401882128": {
+      "minute": 49,
+      "shots": 0
+    },
+    "401882124": {
+      "minute": 48,
+      "shots": 0
     }
   },
   "wins": 0,
