@@ -24,7 +24,7 @@
       "status": "open"
     },
     "401896801": {
-      "status": "open"
+      "status": "loss"
     }
   },
   "snapshots": {
@@ -222,5 +222,5 @@
     }
   },
   "wins": 3,
-  "losses": 2
+  "losses": 3
 }
