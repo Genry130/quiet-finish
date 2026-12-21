@@ -7,11 +7,12 @@ from concurrent.futures import ThreadPoolExecutor
 TG_TOKEN = os.environ.get("TG_TOKEN", "")
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 
-MIN_MINUTE = 68
-MAX_MINUTE = 80
-MAX_GOALS_AT_SIGNAL = 2
-MAX_SHOTS_LAST_10_MIN = 3
-MAX_ACTIVITY_INDEX = 0.45
+# Настройки стратегии "Стук в дверь" (Гол в матче при 0:0 на 15-35', все лиги)
+MIN_MINUTE = 15
+MAX_MINUTE = 35
+MIN_SHOTS_ON_TARGET = 3        # Выстрелы в цель >= 3
+MIN_TOTAL_SHOTS = 6            # Минимум 6 ударов всего
+MIN_ACTIVITY_INDEX = 0.45      # Замена Импульса >= 60
 
 STATE_FILE = "quiet_finish_state.json"
 ESPN_HOST = "".join(["site.api.", "espn", ".com"])
@@ -28,30 +29,29 @@ LEAGUES = [
     "esp.copa_del_rey", "ita.coppa_italia",
     "ger.dfb_pokal", "fra.coupe_de_france",
     "ned.cup", "por.taca.portugal", "sco.tennents",
-    "uefa.champions", "uefa.europa", "uefa.europa.conf",
+    "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.nations",
     "ned.1", "ned.2", "bel.1", "bel.2", "por.1", "por.2",
     "tur.1", "tur.2", "sco.1", "sco.2",
-    "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1",
-    "pol.1", "cze.1", "cro.1", "rou.1", "hun.1", "srb.1",
+    "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1", "fin.1",
+    "pol.1", "cze.1", "cro.1", "rou.1", "hun.1", "srb.1", "bul.1", "svk.1", "svn.1",
     "isr.1", "cyp.1",
     "sau.1", "uae.1", "qat.1",
     "jpn.1", "jpn.2", "kor.1", "chn.1", "ind.1", "aus.1",
     "rsa.1", "egy.1",
     "usa.1", "usa.usl.1", "mex.1", "mex.2",
     "bra.1", "bra.2", "arg.1", "arg.2",
-    "col.1", "chi.1", "per.1", "uru.1", "ecu.1",
-    "conmebol.libertadores", "conmebol.sudamericana"
+    "col.1", "chi.1", "per.1", "uru.1", "ecu.1", "par.1",
+    "conmebol.libertadores", "conmebol.sudamericana",
 ]
 
 def load_state():
-    default_state = {"matches": {}, "snapshots": {}, "wins": 0, "losses": 0}
+    default_state = {"matches": {}, "wins": 0, "losses": 0}
     if os.path.exists(STATE_FILE):
         try:
             with open(STATE_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if isinstance(data, dict):
                 data.setdefault("matches", {})
-                data.setdefault("snapshots", {})
                 data.setdefault("wins", 0)
                 data.setdefault("losses", 0)
                 return data
@@ -60,11 +60,10 @@ def load_state():
     return default_state
 
 def save_state(state):
-    for key in ("matches", "snapshots"):
-        items = state.get(key, {})
-        if len(items) > 500:
-            last_keys = list(items.keys())[-500:]
-            state[key] = {k: items[k] for k in last_keys}
+    matches = state.get("matches", {})
+    if len(matches) > 500:
+        last_keys = list(matches.keys())[-500:]
+        state["matches"] = {k: matches[k] for k in last_keys}
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
@@ -104,7 +103,7 @@ def american_to_decimal(am_odd):
 def parse_prematch_odds(comp):
     try:
         odds_list = comp.get("odds") or []
-        if not odds_list or not isinstance(odds_list, list):
+        if not odds_list or not isinstance(odds_list[0], dict):
             return ""
         od = odds_list[0]
         total_line = od.get("overUnder")
@@ -135,7 +134,7 @@ def fetch_all_events():
 
     def get_league(league):
         try:
-            url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/{league}/scoreboard?dates={today_str}"
+            url = f"https://{ESPN_HOST}/apis/site/v2/sports/soccer/{league}/scoreboard?dates={today_str}&limit=500"
             res = requests.get(url, timeout=8)
             if res.status_code == 200:
                 return res.json().get("events") or []
@@ -154,7 +153,6 @@ def fetch_all_events():
 def main():
     state_data = load_state()
     matches_db = state_data["matches"]
-    snapshots = state_data["snapshots"]
 
     events_by_id = fetch_all_events()
     if not events_by_id:
@@ -162,8 +160,9 @@ def main():
 
     updated = False
 
+    # 1. Проверяем заход (любой гол до конца матча -> ✅, итоговые 0:0 -> ❌)
     for mid, info in list(matches_db.items()):
-        if not isinstance(info, dict) or info.get("status") != "open":
+        if not isinstance(info, dict) or info.get("status") != "pending":
             continue
         ev = events_by_id.get(mid)
         if not ev:
@@ -184,15 +183,16 @@ def main():
 
         current_goals = int(home.get("score", 0) or 0) + int(away.get("score", 0) or 0)
 
-        if current_goals > 2:
-            info["status"] = "loss"
-            state_data["losses"] += 1
-            updated = True
-        elif game_state == "post":
+        if current_goals > 0:
             info["status"] = "win"
             state_data["wins"] += 1
             updated = True
+        elif game_state == "post":
+            info["status"] = "loss"
+            state_data["losses"] += 1
+            updated = True
 
+    # 2. Ищем матчи по стратегии "Стук в дверь" (15-35', 0:0, >= 3 в створ, индекс >= 0.45)
     for event_id, ev in events_by_id.items():
         if event_id in matches_db:
             continue
@@ -202,10 +202,12 @@ def main():
         period = status.get("period", 0)
         clock_sec = status.get("clock", 0)
 
-        if game_state != "in" or period != 2:
+        if game_state != "in" or period != 1:
             continue
 
         elapsed = int(clock_sec // 60)
+        if not (MIN_MINUTE <= elapsed <= MAX_MINUTE):
+            continue
 
         competitions = ev.get("competitions") or []
         if not competitions:
@@ -218,38 +220,16 @@ def main():
         home = competitors[0] if competitors[0].get("homeAway") == "home" else competitors[1]
         away = competitors[1] if competitors[0].get("homeAway") == "home" else competitors[0]
 
-        total_shots = get_stat_val(home, ["totalShots"]) + get_stat_val(away, ["totalShots"])
-        shots_on_target = get_stat_val(home, ["shotsOnTarget"]) + get_stat_val(away, ["shotsOnTarget"])
-        corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
-
-        if total_shots == 0 and corners == 0:
-            continue
-
-        if 56 <= elapsed <= 66 and event_id not in snapshots:
-            snapshots[event_id] = {"minute": elapsed, "shots": total_shots}
-            updated = True
-            continue
-
-        if not (MIN_MINUTE <= elapsed <= MAX_MINUTE):
-            continue
-
-        snap = snapshots.get(event_id)
-        if not snap:
-            continue
-
-        mins_passed = elapsed - snap["minute"]
-        if mins_passed < 8:
-            continue
-
-        shots_delta = total_shots - snap["shots"]
-        if shots_delta > MAX_SHOTS_LAST_10_MIN:
-            continue
-
         goals_h = int(home.get("score", 0) or 0)
         goals_a = int(away.get("score", 0) or 0)
 
-        if (goals_h + goals_a) > MAX_GOALS_AT_SIGNAL:
+        # Строго счёт 0:0
+        if goals_h != 0 or goals_a != 0:
             continue
+
+        shots_on_target = get_stat_val(home, ["shotsOnTarget"]) + get_stat_val(away, ["shotsOnTarget"])
+        total_shots = get_stat_val(home, ["totalShots"]) + get_stat_val(away, ["totalShots"])
+        corners = get_stat_val(home, ["wonCorners"]) + get_stat_val(away, ["wonCorners"])
 
         red_cards = get_stat_val(home, ["redCards"]) + get_stat_val(away, ["redCards"])
         for detail in comp.get("details") or []:
@@ -264,34 +244,36 @@ def main():
             continue
 
         activity_index = round((total_shots + shots_on_target + corners * 0.5) / max(elapsed, 1), 2)
-        if activity_index > MAX_ACTIVITY_INDEX:
-            continue
 
-        league_name = ((ev.get("season") or {}).get("slug", "")).lower()
-        if any(w in league_name for w in ("women", "vrouwen", "feminine", "femenina", "frauen")):
-            continue
+        if (
+            shots_on_target >= MIN_SHOTS_ON_TARGET
+            and total_shots >= MIN_TOTAL_SHOTS
+            and activity_index >= MIN_ACTIVITY_INDEX
+        ):
+            league_name = (ev.get("season") or {}).get("slug", "")
+            home_name = (home.get("team") or {}).get("displayName", "Home")
+            away_name = (away.get("team") or {}).get("displayName", "Away")
 
-        home_name = (home.get("team") or {}).get("displayName", "Home")
-        away_name = (away.get("team") or {}).get("displayName", "Away")
+            matches_db[event_id] = {
+                "status": "pending",
+                "match": f"{home_name} — {away_name}",
+            }
+            updated = True
 
-        matches_db[event_id] = {"status": "open"}
-        updated = True
+            odds_text = parse_prematch_odds(comp)
+            stats_text = format_stats_line(state_data)
 
-        odds_line = parse_prematch_odds(comp)
-        stats_line = format_stats_line(state_data)
-
-        msg = (
-            f"🛑 <b>Тихий финиш — ТМ 2.5 ({goals_h}:{goals_a})</b>\n"
-            f"🏆 {league_name or 'live'}\n"
-            f"🔥 <b>{home_name} — {away_name}</b>\n"
-            f"⏱ Минута: <b>{elapsed}'</b>\n"
-            f"📉 Ударов за посл. {mins_passed} мин: <b>{shots_delta}</b>\n"
-            f"🎯 В створ: <b>{shots_on_target}</b> | Всего ударов: <b>{total_shots}</b>\n"
-            f"🚩 Угловые: <b>{corners}</b> | ⚡️ Индекс: <b>{activity_index}</b>"
-            f"{odds_line}"
-            f"{stats_line}"
-        )
-        send_telegram(msg)
+            msg = (
+                f"🚪 <b>Стук в дверь — ТБ 0.5 в матче (0:0)</b>\n"
+                f"🏆 {league_name}\n"
+                f"🔥 <b>{home_name} — {away_name}</b>\n"
+                f"⏱ Минута: <b>{elapsed}'</b>\n"
+                f"🎯 В створ: <b>{shots_on_target}</b> | Всего ударов: <b>{total_shots}</b>\n"
+                f"🚩 Угловые: <b>{corners}</b> | ⚡️ Индекс: <b>{activity_index}</b>"
+                f"{odds_text}"
+                f"{stats_text}"
+            )
+            send_telegram(msg)
 
     if updated:
         save_state(state_data)
