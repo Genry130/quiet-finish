@@ -5,6 +5,9 @@ on:
 
 permissions:
   contents: write
+concurrency:
+  group: goal-scanner-lock
+  cancel-in-progress: false
 
 jobs:
   run-scanner:
