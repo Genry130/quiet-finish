@@ -13,7 +13,7 @@
       "match": "Karbalaa - Diyala"
     },
     "s365_4886918": {
-      "status": "pending",
+      "status": "win",
       "match": "Hapoel Akko - Maccabi Ahi Nazeret"
     },
     "s365_4886924": {
@@ -21,6 +21,6 @@
       "match": "Kiryat Malahi - Ironi Tiberias"
     }
   },
-  "wins": 4,
+  "wins": 5,
   "losses": 0
 }
