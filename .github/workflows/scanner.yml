@@ -5,8 +5,9 @@ on:
 
 permissions:
   contents: write
+
 concurrency:
-  group: goal-scanner-lock
+  group: quiet-finish-lock
   cancel-in-progress: false
 
 jobs:
@@ -32,7 +33,7 @@ jobs:
 
       - name: Save state history
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add quiet_finish_state.json || true
-          git diff --staged --quiet || (git commit -m "Update quiet finish state" && git push)
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sent_matches.json
+          git diff --staged --quiet || (git commit -m "Update sent_matches" && git push)
