@@ -13,6 +13,7 @@ concurrency:
 jobs:
   run-scanner:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,7 +34,9 @@ jobs:
 
       - name: Save state history
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
-          git config --local user.name "github-actions[bot]"
-          git add sent_matches.json
-          git diff --staged --quiet || (git commit -m "Update sent_matches" && git push)
+          if [ -f "sent_matches.json" ]; then
+            git config --local user.email "github-actions[bot]@https://github.com"
+            git config --local user.name "github-actions[bot]"
+            git add sent_matches.json
+            git diff --staged --quiet || (git commit -m "Update sent_matches" && git pull --rebase && git push)
+          fi
