@@ -12,7 +12,7 @@ MIN_MINUTE = 15
 MAX_MINUTE = 35
 MIN_SHOTS_ON_TARGET = 1       # Выстрелы в цель
 MIN_TOTAL_SHOTS = 1           # Минимум ударов всего
-MIN_ACTIVITY_INDEX = 0.50     # Порог индекса активности
+MIN_ACTIVITY_INDEX = 0.60     # Порог индекса активности
 
 STATE_FILE = "sent_matches.json"
 
