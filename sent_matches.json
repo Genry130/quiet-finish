@@ -1,7 +1,7 @@
 {
   "matches": {
     "s365_4906156": {
-      "status": "pending",
+      "status": "win",
       "match": "Goztepe - Corum FK"
     },
     "s365_4925597": {
@@ -13,6 +13,6 @@
       "match": "Karbalaa - Diyala"
     }
   },
-  "wins": 0,
+  "wins": 1,
   "losses": 0
 }
