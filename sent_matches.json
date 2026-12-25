@@ -1,26 +1,5 @@
 {
-  "matches": {
-    "s365_4906156": {
-      "status": "win",
-      "match": "Goztepe - Corum FK"
-    },
-    "s365_4925597": {
-      "status": "win",
-      "match": "Apejes Academy - Coton Sport Garoua"
-    },
-    "s365_4806911": {
-      "status": "win",
-      "match": "Karbalaa - Diyala"
-    },
-    "s365_4886918": {
-      "status": "win",
-      "match": "Hapoel Akko - Maccabi Ahi Nazeret"
-    },
-    "s365_4886924": {
-      "status": "win",
-      "match": "Kiryat Malahi - Ironi Tiberias"
-    }
-  },
-  "wins": 5,
+  "matches": {},
+  "wins": 0,
   "losses": 0
 }
