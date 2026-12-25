@@ -1,10 +1,10 @@
 {
   "matches": {
     "s365_4848268": {
-      "status": "pending",
+      "status": "win",
       "match": "Maccabi Nujidat - Hapoel Ironi Karmiel"
     }
   },
-  "wins": 0,
+  "wins": 1,
   "losses": 0
 }
