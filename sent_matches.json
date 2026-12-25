@@ -9,7 +9,7 @@
       "match": "Hapoel Kfar Shalem - Hapoel Afula"
     },
     "s365_4925244": {
-      "status": "pending",
+      "status": "loss",
       "match": "Js Djidjel - MO Béjaïa"
     },
     "s365_4925242": {
@@ -18,5 +18,5 @@
     }
   },
   "wins": 3,
-  "losses": 0
+  "losses": 1
 }
