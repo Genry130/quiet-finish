@@ -73,7 +73,7 @@
       "match": "CR Belouizdad - Olympique Akbou"
     },
     "s365_4740646": {
-      "status": "pending",
+      "status": "win",
       "match": "La Louvière Centre - SK Beveren"
     },
     "401878898": {
@@ -81,6 +81,6 @@
       "match": "Standard Liege - Union SG"
     }
   },
-  "wins": 15,
+  "wins": 16,
   "losses": 3
 }
