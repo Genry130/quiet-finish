@@ -33,7 +33,7 @@
       "match": "Ben Guerdane - Esperance ST"
     },
     "s365_4765365": {
-      "status": "pending",
+      "status": "win",
       "match": "Scunthorpe - Altrincham"
     },
     "401880069": {
@@ -69,6 +69,6 @@
       "match": "Burton Albion - Sheffield Wed"
     }
   },
-  "wins": 11,
+  "wins": 12,
   "losses": 1
 }
