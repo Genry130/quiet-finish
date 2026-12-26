@@ -65,10 +65,10 @@
       "match": "Chorley FC - Morecambe"
     },
     "401880048": {
-      "status": "pending",
+      "status": "win",
       "match": "Burton Albion - Sheffield Wed"
     }
   },
-  "wins": 9,
+  "wins": 10,
   "losses": 1
 }
