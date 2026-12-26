@@ -49,7 +49,7 @@
       "match": "Leicester - Wimbledon"
     },
     "401880070": {
-      "status": "pending",
+      "status": "win",
       "match": "Preston - Derby"
     },
     "s365_4741401": {
@@ -69,6 +69,6 @@
       "match": "Burton Albion - Sheffield Wed"
     }
   },
-  "wins": 10,
+  "wins": 11,
   "losses": 1
 }
