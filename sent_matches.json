@@ -77,10 +77,10 @@
       "match": "La Louvière Centre - SK Beveren"
     },
     "401878898": {
-      "status": "pending",
+      "status": "win",
       "match": "Standard Liege - Union SG"
     }
   },
-  "wins": 16,
+  "wins": 17,
   "losses": 3
 }
