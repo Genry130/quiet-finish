@@ -37,7 +37,7 @@
       "match": "Scunthorpe - Altrincham"
     },
     "401880069": {
-      "status": "pending",
+      "status": "win",
       "match": "QPR - Bristol City"
     },
     "401878302": {
@@ -69,6 +69,6 @@
       "match": "Burton Albion - Sheffield Wed"
     }
   },
-  "wins": 12,
+  "wins": 13,
   "losses": 1
 }
