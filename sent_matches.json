@@ -21,7 +21,7 @@
       "match": "Garudayaksa - Adhyaksa"
     },
     "s365_4765370": {
-      "status": "pending",
+      "status": "win",
       "match": "Eastleigh - Worthing United"
     },
     "s365_4777430": {
@@ -29,6 +29,6 @@
       "match": "Chiangrai United - Rayong FC"
     }
   },
-  "wins": 5,
+  "wins": 6,
   "losses": 1
 }
