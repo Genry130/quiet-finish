@@ -53,7 +53,7 @@
       "match": "Preston - Derby"
     },
     "s365_4741401": {
-      "status": "pending",
+      "status": "win",
       "match": "Kelty Hearts - Stirling"
     },
     "s365_4745952": {
@@ -69,6 +69,6 @@
       "match": "Burton Albion - Sheffield Wed"
     }
   },
-  "wins": 13,
+  "wins": 14,
   "losses": 1
 }
