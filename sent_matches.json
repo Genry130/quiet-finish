@@ -109,10 +109,10 @@
       "match": "Catanzaro - Empoli"
     },
     "401878905": {
-      "status": "pending",
+      "status": "win",
       "match": "Genk - Lommel SK"
     }
   },
-  "wins": 21,
+  "wins": 22,
   "losses": 6
 }
