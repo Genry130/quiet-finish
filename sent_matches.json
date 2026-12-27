@@ -101,10 +101,10 @@
       "match": "Persib Bandung - PSIM Yogyakarta"
     },
     "401878299": {
-      "status": "pending",
+      "status": "win",
       "match": "Hearts - Hibernian"
     }
   },
-  "wins": 20,
+  "wins": 21,
   "losses": 4
 }
