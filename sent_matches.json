@@ -107,6 +107,10 @@
     "401899477": {
       "status": "loss",
       "match": "Catanzaro - Empoli"
+    },
+    "401878905": {
+      "status": "pending",
+      "match": "Genk - Lommel SK"
     }
   },
   "wins": 21,
