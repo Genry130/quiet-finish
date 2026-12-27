@@ -105,10 +105,10 @@
       "match": "Hearts - Hibernian"
     },
     "401899477": {
-      "status": "pending",
+      "status": "loss",
       "match": "Catanzaro - Empoli"
     }
   },
   "wins": 21,
-  "losses": 5
+  "losses": 6
 }
