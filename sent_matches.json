@@ -89,10 +89,10 @@
       "match": "Kashima Antlers - Yokohama FC"
     },
     "401913214": {
-      "status": "pending",
+      "status": "win",
       "match": "Adelaide Utd - CC Mariners"
     }
   },
-  "wins": 18,
+  "wins": 19,
   "losses": 4
 }
