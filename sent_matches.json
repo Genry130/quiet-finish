@@ -85,7 +85,7 @@
       "match": "CODM Meknes - Maghreb Fès"
     },
     "s365_4929818": {
-      "status": "pending",
+      "status": "win",
       "match": "Kashima Antlers - Yokohama FC"
     },
     "401913214": {
@@ -93,6 +93,6 @@
       "match": "Adelaide Utd - CC Mariners"
     }
   },
-  "wins": 17,
+  "wins": 18,
   "losses": 4
 }
