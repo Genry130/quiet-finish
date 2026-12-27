@@ -97,7 +97,7 @@
       "match": "Sisaket FC - Pattani"
     },
     "s365_4808642": {
-      "status": "pending",
+      "status": "loss",
       "match": "Persib Bandung - PSIM Yogyakarta"
     },
     "401878299": {
@@ -106,5 +106,5 @@
     }
   },
   "wins": 21,
-  "losses": 4
+  "losses": 5
 }
