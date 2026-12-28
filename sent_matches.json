@@ -113,10 +113,10 @@
       "match": "Genk - Lommel SK"
     },
     "s365_4804926": {
-      "status": "pending",
+      "status": "loss",
       "match": "El Qanah FC - Petrojet"
     }
   },
   "wins": 22,
-  "losses": 6
+  "losses": 7
 }
