@@ -125,14 +125,14 @@
       "match": "Cambridge United - Doncaster"
     },
     "s365_4745935": {
-      "status": "pending",
+      "status": "loss",
       "match": "Watford FC - Wolves"
     },
     "401880683": {
-      "status": "pending",
+      "status": "loss",
       "match": "Newport - Shrewsbury"
     }
   },
   "wins": 23,
-  "losses": 8
+  "losses": 10
 }
