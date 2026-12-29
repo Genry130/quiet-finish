@@ -121,7 +121,7 @@
       "match": "Modern Sport FC - Al Masry"
     },
     "s365_4746615": {
-      "status": "pending",
+      "status": "win",
       "match": "Cambridge United - Doncaster"
     },
     "s365_4745935": {
@@ -129,6 +129,6 @@
       "match": "Watford FC - Wolves"
     }
   },
-  "wins": 22,
+  "wins": 23,
   "losses": 8
 }
