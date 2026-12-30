@@ -145,10 +145,10 @@
       "match": "Fountain Gate - Geita Gold Fc"
     },
     "s365_4739247": {
-      "status": "pending",
+      "status": "loss",
       "match": "Hapoel Ramat Gan - Hapoel Tel Aviv"
     }
   },
   "wins": 25,
-  "losses": 11
+  "losses": 12
 }
