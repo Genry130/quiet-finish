@@ -147,6 +147,10 @@
     "s365_4739247": {
       "status": "loss",
       "match": "Hapoel Ramat Gan - Hapoel Tel Aviv"
+    },
+    "401879193": {
+      "status": "pending",
+      "match": "C Palace - Bournemouth"
     }
   },
   "wins": 25,
