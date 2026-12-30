@@ -153,10 +153,10 @@
       "match": "C Palace - Bournemouth"
     },
     "401878291": {
-      "status": "pending",
+      "status": "loss",
       "match": "St Johnstone - Hearts"
     }
   },
   "wins": 26,
-  "losses": 12
+  "losses": 13
 }
