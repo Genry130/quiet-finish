@@ -8,11 +8,11 @@ TG_TOKEN = os.environ.get("TG_TOKEN", "")
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 
 # Фильтры "Стук в дверь" (ТБ 0.5 в матче при 0:0)
-MIN_MINUTE = 15
-MAX_MINUTE = 30
-MIN_SHOTS_ON_TARGET = 1       # Выстрелы в цель
-MIN_TOTAL_SHOTS = 1           # Минимум ударов всего
-MIN_ACTIVITY_INDEX = 0.75     # Порог индекса активности
+MIN_MINUTE = 60
+MAX_MINUTE = 75
+MIN_SHOTS_ON_TARGET = 3       # Выстрелы в цель
+MIN_TOTAL_SHOTS = 12           # Минимум ударов всего
+MIN_ACTIVITY_INDEX = 0.40     # Порог индекса активности
 
 STATE_FILE = "sent_matches.json"
 
