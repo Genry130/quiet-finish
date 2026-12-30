@@ -137,7 +137,7 @@
       "match": "Chiangrai United - Thai Port FC"
     },
     "s365_4772947": {
-      "status": "pending",
+      "status": "loss",
       "match": "Baladiyet El Mahallah - Proxy"
     },
     "s365_4782247": {
@@ -146,5 +146,5 @@
     }
   },
   "wins": 24,
-  "losses": 10
+  "losses": 11
 }
