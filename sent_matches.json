@@ -149,7 +149,7 @@
       "match": "Hapoel Ramat Gan - Hapoel Tel Aviv"
     },
     "401879193": {
-      "status": "pending",
+      "status": "win",
       "match": "C Palace - Bournemouth"
     },
     "401878291": {
@@ -157,6 +157,6 @@
       "match": "St Johnstone - Hearts"
     }
   },
-  "wins": 25,
+  "wins": 26,
   "losses": 12
 }
