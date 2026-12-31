@@ -155,6 +155,14 @@
     "401878291": {
       "status": "loss",
       "match": "St Johnstone - Hearts"
+    },
+    "s365_4758080": {
+      "status": "pending",
+      "match": "The New Saints - Holywell Town"
+    },
+    "s365_4758085": {
+      "status": "pending",
+      "match": "Airbus UK - Gap Connah's Quay"
     }
   },
   "wins": 26,
