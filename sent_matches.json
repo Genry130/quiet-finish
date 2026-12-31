@@ -157,7 +157,7 @@
       "match": "St Johnstone - Hearts"
     },
     "s365_4758080": {
-      "status": "pending",
+      "status": "win",
       "match": "The New Saints - Holywell Town"
     },
     "s365_4758085": {
@@ -165,6 +165,6 @@
       "match": "Airbus UK - Gap Connah's Quay"
     }
   },
-  "wins": 26,
+  "wins": 27,
   "losses": 13
 }
